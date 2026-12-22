@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实时热点榜_热点事件追踪_全网热议排行</title>
+<meta name="description" content="实时热点榜聚合全网热点事件与热议排行，提供热度趋势解析、话题追踪与多维度筛选，帮助读者快速掌握当天的实时热点榜与热点事件动态。">
+<meta name="keywords" content="实时热点榜,热点事件,全网热议,热点排行,实时资讯">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#123b6d;
+  --brand-2:#1f6fb2;
+  --accent:#e8603c;
+  --accent-soft:#ffe9e2;
+  --ink:#17212e;
+  --ink-2:#42516a;
+  --muted:#6d7c93;
+  --line:#dfe6ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --ok:#1e8e5a;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,59,109,.08);
+  --shadow-lg:0 18px 44px rgba(18,59,109,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb37a;outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.02em}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#f59a3c);display:grid;place-items:center;color:#fff;font-size:.75rem;font-weight:700}
+.logo:hover{text-decoration:none}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{padding:.5rem .7rem;border-radius:8px;color:var(--ink-2);font-size:.95rem;transition:background .2s,color .2s}
+.nav a:hover{background:#eaf2fb;color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .7rem;color:var(--brand);font-size:.9rem;
+}
+@media (max-width:900px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);padding:.4rem 4vw .9rem;display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.75rem .6rem;border-bottom:1px solid #f0f4f9}
+}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(232,96,60,.18),transparent 60%),
+    radial-gradient(700px 380px at 5% 10%,rgba(31,111,178,.20),transparent 62%),
+    linear-gradient(180deg,#ffffff, #eef4fb);
+  border-bottom:1px solid var(--line);
+  padding:3.2rem 0 2.6rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent-soft);color:#b8401f;font-size:.82rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;margin-bottom:1rem}
+.eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(1.85rem,4.4vw,2.9rem);color:var(--brand);letter-spacing:-.01em}
+.hero .lead{font-size:1.03rem;color:var(--ink-2);max-width:46ch}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin:1.4rem 0 1.6rem}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+.hero-stats span{font-size:.84rem;color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.2rem;border-radius:10px;
+  font-weight:600;font-size:.95rem;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#0d2e56;text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#c9d8ea}
+.btn-ghost:hover{background:#eaf2fb;text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:#fff;border-radius:18px;padding:1.1rem 1.2rem;box-shadow:var(--shadow-lg);border:1px solid var(--line);
+}
+.hero-card h2{font-size:1rem;color:var(--muted);font-weight:600;margin-bottom:.7rem}
+.hero-card ol{counter-reset:hot;display:grid;gap:.55rem}
+.hero-card li{
+  display:flex;gap:.7rem;align-items:flex-start;counter-increment:hot;
+  font-size:.92rem;color:var(--ink-2);padding:.35rem 0;border-bottom:1px dashed #e7eef7;
+}
+.hero-card li:last-child{border-bottom:0}
+.hero-card li::before{
+  content:counter(hot);flex:0 0 22px;height:22px;border-radius:6px;display:grid;place-items:center;
+  background:#eaf2fb;color:var(--brand);font-size:.75rem;font-weight:700;margin-top:.25rem;
+}
+.hero-card li:nth-child(1)::before{background:var(--accent);color:#fff}
+.hero-card li:nth-child(2)::before{background:#f59a3c;color:#fff}
+.hero-card li:nth-child(3)::before{background:#f7c04a;color:#5a4300}
+@media (max-width:900px){
+  .hero{padding:2.2rem 0 2rem}
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+}
+
+/* section shell */
+section{padding:3.4rem 0}
+.sec-head{max-width:70ch;margin-bottom:2rem}
+.sec-head .tag{font-size:.8rem;font-weight:700;color:var(--brand-2);letter-spacing:.12em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.4rem,2.8vw,2rem);color:var(--brand)}
+.sec-head p{color:var(--ink-2)}
+.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #cfdcec;border-radius:10px;padding:.5rem .8rem;flex:1 1 260px;min-width:220px}
+.search-box input{border:0;outline:0;font-size:.95rem;width:100%;background:transparent;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid #cfdcec;background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .95rem;font-size:.88rem;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.86rem;color:var(--muted);margin-bottom:1rem}
+
+/* card grid */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c3d7ee}
+.card-media{position:relative;aspect-ratio:16/9;background:#e9f0f8}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.05)}
+.rank-badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(18,59,109,.9);color:#fff;
+  font-size:.76rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;letter-spacing:.04em;
+}
+.rank-badge.hot{background:var(--accent)}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.78rem;color:var(--muted)}
+.pill{background:#eef4fb;color:var(--brand-2);border-radius:999px;padding:.12rem .6rem;font-weight:600}
+.card h3{font-size:1.03rem;margin:0;color:var(--ink)}
+.card p{font-size:.9rem;color:var(--ink-2);margin:0;flex:1}
+.card-actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding-top:.4rem;border-top:1px dashed #e7eef7;margin-top:.3rem}
+.act{
+  border:1px solid #d7e3f1;background:#fbfdff;color:var(--ink-2);border-radius:8px;
+  padding:.32rem .62rem;font-size:.82rem;display:inline-flex;align-items:center;gap:.32rem;transition:all .18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.liked{background:var(--accent-soft);border-color:#f2b7a5;color:#b8401f;font-weight:700}
+.act.saved{background:#eaf7ef;border-color:#a8d9bd;color:var(--ok);font-weight:700}
+.act.copied{background:#eaf2fb;border-color:#a9c8e8;color:var(--brand)}
+
+/* list */
+.rank-list{display:grid;gap:.8rem}
+.rank-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;
+  display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;transition:box-shadow .2s,transform .2s;
+}
+.rank-item:hover{box-shadow:var(--shadow);transform:translateX(3px)}
+.rank-no{font-size:1.15rem;font-weight:800;color:var(--brand);width:2.1rem;text-align:center}
+.rank-item:nth-child(-n+3) .rank-no{color:var(--accent)}
+.rank-item h3{font-size:.98rem;margin:0 0 .15rem}
+.rank-item p{font-size:.85rem;color:var(--muted);margin:0}
+.rank-heat{font-size:.86rem;color:var(--accent);font-weight:700;white-space:nowrap}
+@media (max-width:600px){
+  .rank-item{grid-template-columns:auto 1fr;grid-template-areas:"no txt" "heat heat";gap:.35rem .7rem}
+  .rank-no{grid-area:no}.rank-txt{grid-area:txt}.rank-heat{grid-area:heat;padding-left:2.8rem}
+}
+
+/* trend bars */
+.trend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media (max-width:860px){.trend-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.trend-grid{grid-template-columns:1fr}}
+.trend-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.trend-card strong{font-size:1.35rem;color:var(--brand);display:block}
+.trend-card span{font-size:.84rem;color:var(--muted)}
+.trend-card .bar{height:6px;border-radius:99px;background:#eef3fa;margin-top:.7rem;overflow:hidden}
+.trend-card .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-2),var(--accent));border-radius:99px}
+
+/* deep dive */
+.dive{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:start}
+@media (max-width:900px){.dive{grid-template-columns:1fr}}
+.fig{margin:0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.fig figcaption{font-size:.82rem;color:var(--muted);padding:.7rem .9rem}
+.accordion{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.acc-item+.acc-item{border-top:1px solid var(--line)}
+.acc-btn{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;font-weight:700;color:var(--brand);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem;
+}
+.acc-btn:hover{background:#f6fafe}
+.acc-btn .ic{transition:transform .25s;color:var(--accent);font-weight:700}
+.acc-item.open .acc-btn .ic{transform:rotate(45deg)}
+.acc-panel{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.92rem}
+.acc-item.open .acc-panel{display:block}
+
+/* voices */
+.voice-list{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.voice-list{grid-template-columns:1fr}}
+.voice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem}
+.voice .who{display:flex;align-items:center;gap:.65rem;margin-bottom:.5rem}
+.voice .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.voice .who b{font-size:.94rem;display:block;color:var(--ink)}
+.voice .who em{font-size:.8rem;color:var(--muted);font-style:normal}
+.voice p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* cta band */
+.cta{
+  background:linear-gradient(135deg,#123b6d,#1f6fb2);color:#fff;border-radius:20px;padding:2.4rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+}
+@media (max-width:860px){.cta{grid-template-columns:1fr;padding:1.6rem}}
+.cta h2{color:#fff;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.cta p{color:#dbe9f8;margin-bottom:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1 1 200px;min-width:180px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);
+  color:#fff;border-radius:10px;padding:.7rem .9rem;font-size:.95rem;outline:0;
+}
+.cta-form input::placeholder{color:#cfe2f5}
+.cta-form button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.7rem 1.3rem;font-weight:700;transition:background .2s,transform .2s}
+.cta-form button:hover{background:#d44f2c;transform:translateY(-2px)}
+
+/* footer */
+footer{background:#0f2946;color:#c8d8ea;padding:2.6rem 0 1.6rem;margin-top:3rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer a{color:#a9c6e2;font-size:.9rem}
+footer a:hover{color:#fff}
+footer li{margin-bottom:.45rem}
+.foot-brand .logo{color:#fff}
+.foot-brand p{font-size:.88rem;color:#9dbad8;margin-top:.7rem;max-width:34ch}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8aa9c9;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+/* toast + top btn */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#17212e;color:#fff;padding:.7rem 1.1rem;border-radius:10px;font-size:.88rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:all .28s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,41,70,.55);display:none;place-items:center;z-index:120;padding:1rem;
+}
+.modal-mask.open{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem;box-shadow:var(--shadow-lg);
+  max-height:80vh;overflow:auto;
+}
+.modal h3{color:var(--brand)}
+.modal p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{
+  float:right;border:0;background:#eef4fb;color:var(--brand);width:32px;height:32px;border-radius:50%;font-size:1rem;
+}
+.modal textarea{width:100%;border:1px solid #cfdcec;border-radius:10px;padding:.7rem;font:inherit;font-size:.92rem;min-height:100px}
+.hidden{display:none !important}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot">榜</span>实时热点榜</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#board">热点榜单</a>
+      <a href="#tracking">话题追踪</a>
+      <a href="#insight">榜单解读</a>
+      <a href="#voices">观点声音</a>
+      <a href="#faq">常见问答</a>
+      <a href="#subscribe">订阅更新</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="live"></span>2026年12月3日 · 数据每 15 分钟刷新</span>
+        <h1 id="heroTitle">实时热点榜：把全网热议装进一张可验证的榜单</h1>
+        <p class="lead">实时热点榜并不只是把热门词条堆在一起。它记录话题从萌芽、发酵到回落的全过程，用热度值、讨论增速与信源结构三条线索，帮助读者判断一条热点事件究竟值得关注多久。这里呈现的是当天可追踪、可回溯、可比较的热点排行。</p>
+        <div class="hero-stats">
+          <div><strong id="statTopics">128</strong><span>在榜热点事件</span></div>
+          <div><strong>36.7 万</strong><span>今日讨论总量</span></div>
+          <div><strong>15 分钟</strong><span>榜单刷新周期</span></div>
+          <div><strong>6 类</strong><span>话题分类维度</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#board">查看今日榜单</a>
+          <a class="btn btn-ghost" href="#insight">阅读榜单解读</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="当前热度前三">
+        <h2>此刻热度前三</h2>
+        <ol>
+          <li>冬季用电高峰保障方案公布，社区服务细则同步上线</li>
+          <li>城市公共出行换乘优惠扩大，通勤时间明显缩短</li>
+          <li>青年夜校课程扩容，报名通道开放首日即满员</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board" class="white" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Hot Ranking</span>
+        <h2 id="boardTitle">实时热点榜 · 今日在榜话题</h2>
+        <p>榜单依据公开讨论量、转发增速与多源交叉验证生成。你可以用搜索框或分类标签筛选，也可以对关注的话题点赞、收藏，或复制话题链接分享给同事。所有操作都会即时反馈，筛选结果随输入实时更新。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索话题、关键词或分类，例如：出行 / 夜校" aria-label="搜索热点话题">
+        </div>
+        <div class="chips" role="group" aria-label="话题分类筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="民生">民生</button>
+          <button class="chip" data-filter="科技">科技</button>
+          <button class="chip" data-filter="消费">消费</button>
+          <button class="chip" data-filter="文化">文化</button>
+          <button class="chip" data-filter="出行">出行</button>
+          <button class="chip" data-filter="健康">健康</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示全部 128 条热点中的前 6 条精选话题。</p>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-cat="民生" data-text="冬季用电高峰 保障方案 社区服务 电力 民生">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70" alt="傍晚城市社区亮灯的居民楼，对应冬季用电高峰保障热点" loading="lazy">
+            <span class="rank-badge hot">热度 No.1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">民生</span><span>2026-12-03 09:20</span></div>
+            <h3>冬季用电高峰保障方案公布</h3>
+            <p>多地公布供暖季用电保障安排，社区服务细则与报修响应时间同步上线，居民关心的临时停电通知方式也有明确说明。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="1284">👍 点赞 <b>1284</b></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="https://example.com/hot/power">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="出行" data-text="公共出行 换乘优惠 通勤 地铁 公交 出行">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=70" alt="早高峰城市轨道交通站台人流，对应公共出行换乘优惠热点" loading="lazy">
+            <span class="rank-badge hot">热度 No.2</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">出行</span><span>2026-12-03 08:55</span></div>
+            <h3>公共出行换乘优惠扩大</h3>
+            <p>公交与轨道换乘优惠范围扩大，多名通勤者在社交平台晒出单程费用对比，讨论集中在早晚高峰的时间成本与站点衔接。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="1102">👍 点赞 <b>1102</b></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="https://example.com/hot/transit">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="文化" data-text="青年夜校 课程扩容 报名 城市文化 文化">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" alt="夜间课堂上学员围坐讨论，对应青年夜校课程扩容热点" loading="lazy">
+            <span class="rank-badge hot">热度 No.3</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">文化</span><span>2026-12-03 08:10</span></div>
+            <h3>青年夜校课程扩容开放报名</h3>
+            <p>本季夜校新增手工、摄影与即兴表达等课程，报名通道开放首日即满员，替补名额与退课规则成为评论区高频追问。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="968">👍 点赞 <b>968</b></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="https://example.com/hot/night-school">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="科技" data-text="智能终端 隐私保护 系统更新 科技">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="手机屏幕上的应用界面与电路背景，对应智能终端隐私保护热点" loading="lazy">
+            <span class="rank-badge">热度 No.4</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">科技</span><span>2026-12-03 07:40</span></div>
+            <h3>智能终端隐私保护功能更新</h3>
+            <p>新一轮系统更新强化了应用权限提示与相册访问控制，用户反馈集中在升级后的耗电表现与权限弹窗频率上。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="742">👍 点赞 <b>742</b></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="https://example.com/hot/privacy">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="消费" data-text="冬季消费 保暖用品 价格 促销 消费">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=70" alt="商场内冬季服装货架与选购人群，对应冬季保暖消费热点" loading="lazy">
+            <span class="rank-badge">热度 No.5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">消费</span><span>2026-12-03 07:05</span></div>
+            <h3>冬季保暖用品价格波动引关注</h3>
+            <p>受气温下降影响，保暖家居类商品搜索量上升，消费者在比价平台留下的价格截图成为本轮话题的主要素材来源。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="655">👍 点赞 <b>655</b></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="https://example.com/hot/consumer">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="健康" data-text="流感 就医 防护 健康 门诊">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=70" alt="医院门诊候诊区与健康宣传栏，对应冬季健康防护热点" loading="lazy">
+            <span class="rank-badge">热度 No.6</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">健康</span><span>2026-12-03 06:30</span></div>
+            <h3>季节性健康防护话题持续升温</h3>
+            <p>社区门诊与线上问诊量同步增加，关于居家观察、用药提醒与就诊时段的实用信息在热搜评论区被反复整理。</p>
+            <div class="card-actions">
+              <button class="act like" data-count="590">👍 点赞 <b>590</b></button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-link="https://example.com/hot/health">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="filter-note" id="noResult" style="display:none">没有匹配的话题，试试更换关键词，例如“出行”“夜校”或“消费”。</p>
+    </div>
+  </section>
+
+  <!-- TRACKING -->
+  <section id="tracking" aria-labelledby="trackingTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Trend Tracking</span>
+        <h2 id="trackingTitle">话题追踪：热度是怎么被推上去的</h2>
+        <p>一条话题进入实时热点榜，往往要经过三个可观察的阶段：单点信息出现、跨平台扩散、讨论结构稳定。追踪这些阶段的意义在于，读者可以分辨哪些热度来自真实需求，哪些只是短时关注。</p>
+      </div>
+
+      <div class="trend-grid">
+        <div class="trend-card"><strong>0—2 小时</strong><span>萌芽期：信源集中，讨论以提问为主</span><div class="bar"><i style="width:26%"></i></div></div>
+        <div class="trend-card"><strong>2—8 小时</strong><span>扩散期：多平台出现，转发增速最快</span><div class="bar"><i style="width:58%"></i></div></div>
+        <div class="trend-card"><strong>8—24 小时</strong><span>稳定期：讨论转为经验分享与核对</span><div class="bar"><i style="width:82%"></i></div></div>
+        <div class="trend-card"><strong>24—72 小时</strong><span>回落期：旧议题降温，衍生话题接棒</span><div class="bar"><i style="width:44%"></i></div></div>
+      </div>
+
+      <div class="rank-list" style="margin-top:1.8rem" aria-label="热度上升最快话题">
+        <div class="rank-item">
+          <div class="rank-no">01</div>
+          <div class="rank-txt">
+            <h3>社区供暖报修响应时间公示</h3>
+            <p>来自社区服务窗口的公开信息，讨论集中在报修入口与到访时段，属于典型的民生类热点事件。</p>
+          </div>
+          <div class="rank-heat">↑ 312%</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">02</div>
+          <div class="rank-txt">
+            <h3>夜校替补名额随机抽取规则</h3>
+            <p>报名满员后，替补机制成为新的讨论焦点，热度由主话题衍生而来。</p>
+          </div>
+          <div class="rank-heat">↑ 268%</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">03</div>
+          <div class="rank-txt">
+            <h3>换乘优惠覆盖范围的站点清单</h3>
+            <p>出行类话题的二次扩散，用户自行整理清单并相互核对，可信度较高。</p>
+          </div>
+          <div class="rank-heat">↑ 205%</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">04</div>
+          <div class="rank-txt">
+            <h3>系统更新后耗电表现的对照记录</h3>
+            <p>科技类讨论以实测截图为主，观点分歧明显，但样本数量仍需扩大。</p>
+          </div>
+          <div class="rank-heat">↑ 174%</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">05</div>
+          <div class="rank-txt">
+            <h3>冬季居家保暖用品比价汇总</h3>
+            <p>消费类话题的常见形态，热度随气温与促销节点起伏。</p>
+          </div>
+          <div class="rank-heat">↑ 139%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section id="insight" class="white" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Insight</span>
+        <h2 id="insightTitle">榜单解读：读懂热点背后的四个判断维度</h2>
+        <p>同样的热度数字，含义可能完全不同。实时热点榜提供的是排序，而阅读榜单需要的是判断力。下面四个维度，是我们整理每日热点事件时反复使用的观察框架。</p>
+      </div>
+
+      <div class="dive">
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="实时热点榜热度变化折线图：萌芽、扩散、稳定、回落四个阶段" style="width:100%;height:auto;border-radius:16px;border:1px solid #dfe6ef;background:#fff">
+            <rect width="640" height="360" fill="#ffffff"/>
+            <g stroke="#eef3fa" stroke-width="1">
+              <line x1="40" y1="60" x2="610" y2="60"/>
+              <line x1="40" y1="110" x2="610" y2="110"/>
+              <line x1="40" y1="160" x2="610" y2="160"/>
+              <line x1="40" y1="210" x2="610" y2="210"/>
+              <line x1="40" y1="260" x2="610" y2="260"/>
+            </g>
+            <polyline fill="none" stroke="#1f6fb2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"
+              points="60,250 150,232 240,150 330,96 420,110 510,168 600,214"/>
+            <polyline fill="none" stroke="#e8603c" stroke-width="3" stroke-dasharray="7 6"
+              points="60,262 150,248 240,196 330,150 420,156 510,186 600,224"/>
+            <g fill="#1f6fb2">
+              <circle cx="60" cy="250" r="5"/><circle cx="150" cy="232" r="5"/><circle cx="240" cy="150" r="5"/>
+              <circle cx="330" cy="96" r="6"/><circle cx="420" cy="110" r="5"/><circle cx="510" cy="168" r="5"/><circle cx="600" cy="214" r="5"/>
+            </g>
+            <g font-size="13" fill="#6d7c93" text-anchor="middle">
+              <text x="60" y="292">萌芽</text><text x="150" y="292">起步</text><text x="240" y="292">扩散</text>
+              <text x="330" y="292">峰值</text><text x="420" y="292">稳定</text><text x="510" y="292">回落</text><text x="600" y="292">尾热</text>
+            </g>
+            <g font-size="13" fill="#42516a">
+              <text x="48" y="34">热度值</text>
+              <text x="470" y="336" fill="#1f6fb2">— 主话题热度</text>
+              <text x="582" y="336" fill="#e8603c" text-anchor="end">-- 衍生讨论</text>
+            </g>
+          </svg>
+          <p style="font-size:.9rem;color:#6d7c93;margin-top:.8rem">图示为一条典型热点事件的完整生命周期。主话题与衍生讨论的走势往往并不同步，后者常在主话题回落时再次抬头，这也是实时热点榜需要持续更新的原因。</p>
+        </div>
+
+        <div class="accordion" id="accordion">
+          <div class="acc-item open">
+            <button class="acc-btn" aria-expanded="true">一、热度来源的信源结构 <span class="ic">＋</span></button>
+            <div class="acc-panel">如果一条热点事件的讨论集中在少数账号，热度增长通常会很快见顶；当讨论分散到大量普通用户的经验分享时，话题的持续性更强。观察信源结构，比单看热度数字更能判断话题的生命周期。</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false">二、讨论增速与存量的差别 <span class="ic">＋</span></button>
+            <div class="acc-panel">存量高的热点未必处在上升期。实时热点榜同时记录增速与存量，增速代表新加入的讨论，存量代表话题的累积影响。两者背离时，往往意味着话题已进入回落阶段。</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false">三、民生类热点的可操作性 <span class="ic">＋</span></button>
+            <div class="acc-panel">民生、出行、健康类热点通常带有明确的时间与地点信息，读者关注的是能否解决问题。这类话题在榜单上的位置未必最高，但留存时间最长，也最容易产生二次传播。</div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false">四、文化类热点的情绪价值 <span class="ic">＋</span></button>
+            <div class="acc-panel">文化类热点以参与感和情绪共鸣见长，例如夜校报名、展览预约、城市活动。它们的讨论往往带有自述性质，热度曲线平缓，却容易在周末形成小高峰。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="card" style="padding:0">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=900&q=70" alt="城市街区人流与霓虹招牌，体现实时热点榜中的线下讨论场景" loading="lazy">
+            <span class="rank-badge">编辑观察</span>
+          </div>
+          <div class="card-body">
+            <h3>线下场景正在成为热点的第二现场</h3>
+            <p>当线上讨论进入稳定期，线下场景往往接棒：社区公告栏、门店排队、站台候车区。这些场景产生的实拍与口述，让实时热点榜的内容更具具体感，也更容易被读者核验。</p>
+          </div>
+        </div>
+        <div class="card" style="padding:0">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" alt="桌面上的数据报表与笔记本，体现热点榜单的数据分析过程" loading="lazy">
+            <span class="rank-badge">方法说明</span>
+          </div>
+          <div class="card-body">
+            <h3>热度值不是观点，而是可复算的指标</h3>
+            <p>我们尽量让每一个位次的变动都能被解释：讨论量、转发率、跨平台重叠度、话题新鲜度。四个指标加权之后形成热度值，读者可以据此判断一条热点事件是否值得持续追踪。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Voices</span>
+        <h2 id="voicesTitle">观点声音：不同人怎样看待同一张榜单</h2>
+        <p>同一份实时热点榜，在通勤者、社区工作者、内容编辑和学生眼里，价值并不相同。以下整理了近期读者留言中反复出现的几类看法，供参考。</p>
+      </div>
+      <div class="voice-list">
+        <div class="voice">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=70" alt="通勤者陈女士的头像" loading="lazy">
+            <span><b>陈女士</b><em>每日通勤 · 关注出行类热点</em></span>
+          </div>
+          <p>我每天早上花三分钟看一遍实时热点榜，主要看出行和民生两栏。换乘优惠那条就是从榜单里看到的，比群消息更快，也更有条理。</p>
+        </div>
+        <div class="voice">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="社区工作者周先生的头像" loading="lazy">
+            <span><b>周先生</b><em>社区网格员 · 关注民生类热点</em></span>
+          </div>
+          <p>供暖报修进入榜单之后，我在公告栏提前贴了流程说明。榜单最大的作用不是告诉我们哪里热闹，而是提示哪些问题即将被集中问到。</p>
+        </div>
+        <div class="voice">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=70" alt="内容编辑林女士的头像" loading="lazy">
+            <span><b>林女士</b><em>内容编辑 · 长期跟踪话题走势</em></span>
+          </div>
+          <p>做选题时我更依赖追踪板块的增速数据。热度高的未必适合做，正在上升的才值得投入时间。实时热点榜的分类筛选能省下不少初筛成本。</p>
+        </div>
+        <div class="voice">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=70" alt="高校学生小何的头像" loading="lazy">
+            <span><b>小何</b><em>在校园 · 关注文化类热点</em></span>
+          </div>
+          <p>夜校报名那两天，我和室友就是靠榜单盯替补名额。收藏功能很实用，过两天再翻出来，能看到话题有没有后续进展。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="white" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">常见问答：关于实时热点榜的使用说明</h2>
+        <p>以下问题来自读者反馈，涉及榜单口径、更新频率与内容边界。若仍有疑问，可通过页面底部的投稿入口提交。</p>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item open">
+          <button class="acc-btn" aria-expanded="true">榜单多久更新一次，为什么位次会在半天内变化 <span class="ic">＋</span></button>
+          <div class="acc-panel">实时热点榜按 15 分钟一次的频率重算热度值。位次变化通常由新增讨论集中在某个时段造成，例如早高峰的出行话题、晚间发布的政策解读，都可能在短时间内推升话题名次。</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">搜索和分类筛选会覆盖全部在榜话题吗 <span class="ic">＋</span></button>
+          <div class="acc-panel">页面展示的是当日精选的六条话题，搜索与标签筛选会在这部分内容内实时过滤。输入关键词后，命中的卡片会保留，未命中的卡片会隐藏，并给出明确的结果提示。</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">点赞和收藏的数据会保存多久 <span class="ic">＋</span></button>
+          <div class="acc-panel">点赞与收藏状态保存在当前浏览器中，刷新后仍会保留。它们反映的是个人关注偏好，不参与热度值计算，也不会对外展示。</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">怎样向榜单提交线索 <span class="ic">＋</span></button>
+          <div class="acc-panel">点击页面任意“投稿线索”入口即可填写一段简短描述与可核验来源。编辑会在下一轮更新前完成初步筛选，符合公开讨论与可验证原则的话题将进入候选池。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section id="subscribe" aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="subTitle">把今天的实时热点榜，留在你的收件箱里</h2>
+          <p>每日 9:00 与 18:00 各推送一次榜单摘要，包含上升最快的话题、讨论结构变化与值得持续关注的热点事件。不频繁打扰，也不做无关推荐。</p>
+        </div>
+        <form class="cta-form" id="subForm">
+          <input type="email" id="emailInput" placeholder="输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit">订阅更新</button>
+          <p style="flex-basis:100%;font-size:.82rem;color:#cfe2f5;margin:.2rem 0 0">提交即表示同意接收榜单摘要邮件，可随时退订。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo"><span class="dot">榜</span>实时热点榜</span>
+        <p>以可验证数据呈现全网热议，帮助读者用更少时间看清热点事件的全貌与走向。</p>
+      </div>
+      <div>
+        <h3>榜单</h3>
+        <ul>
+          <li><a href="#board">今日在榜话题</a></li>
+          <li><a href="#tracking">热度上升榜</a></li>
+          <li><a href="#insight">榜单解读</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#subscribe">每日榜单订阅</a></li>
+          <li><a href="#" id="reportBtn">错误反馈</a></li>
+          <li><a href="#" id="submitBtn">投稿线索</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <ul>
+          <li><a href="#voices">读者声音</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="mailto:hello@example.com">联系编辑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 实时热点榜 · 内容基于公开讨论整理</span>
+      <span>数据更新时间：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+  <div class="modal">
+    <button class="modal-close" data-close="submitModal" aria-label="关闭">✕</button>
+    <h3 id="submitModalTitle">投稿线索</h3>
+    <p>你正在浏览的页面可提交热点事件线索。请尽量写清时间、地点与可核验来源，描述控制在 200 字以内。</p>
+    <textarea id="submitText" placeholder="例如：12月3日上午，某社区公告栏更新了供暖报修时段说明……"></textarea>
+    <div style="margin-top:.9rem;display:flex;gap:.6rem;justify-content:flex-end">
+      <button class="btn btn-ghost" data-close="submitModal">取消</button>
+      <button class="btn btn-primary" id="submitSend">提交线索</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal">
+    <button class="modal-close" data-close="reportModal" aria-label="关闭">✕</button>
+    <h3 id="reportModalTitle">错误反馈</h3>
+    <p>若发现榜单位次、时间或描述存在偏差，请告诉我们具体条目与问题类型，编辑会在下一次更新时核对。</p>
+    <textarea id="reportText" placeholder="例如：No.2 话题的换乘站点清单缺少两条线路……"></textarea>
+    <div style="margin-top:.9rem;display:flex;gap:.6rem;justify-content:flex-end">
+      <button class="btn btn-ghost" data-close="reportModal">取消</button>
+      <button class="btn btn-primary" id="reportSend">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2100);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var filterNote = document.getElementById('filterNote');
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-text') + ' ' + card.textContent).toLowerCase();
+      var catOk = (activeFilter === 'all') || (cat === activeFilter);
+      var kwOk = (kw === '') || (text.indexOf(kw) !== -1);
+      var show = catOk && kwOk;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+    if(visible === 0){
+      filterNote.textContent = '当前筛选条件下没有匹配话题。';
+    } else if(activeFilter === 'all' && kw === ''){
+      filterNote.textContent = '当前显示全部 128 条热点中的前 6 条精选话题。';
+    } else {
+      filterNote.textContent = '筛选结果：共 ' + visible + ' 条话题符合条件。';
+    }
+  }
+
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 160);
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+
+    if(btn.classList.contains('like')){
+      var b = btn.querySelector('b');
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      b.textContent = liked ? (base + 1) : base;
+      if(liked){ btn.firstChild.textContent = '💗 已赞 '; toast('已为这条热点点赞'); }
+      else { btn.firstChild.textContent = '👍 点赞 '; toast('已取消点赞'); }
+      return;
+    }
+
+    if(btn.classList.contains('save')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏，可稍后回看' : '已从收藏中移除');
+      return;
+    }
+
+    if(btn.classList.contains('copy')){
+      var link = btn.getAttribute('data-link') || location.href;
+      var done = function(){
+        btn.classList.add('copied');
+        btn.textContent = '✓ 已复制';
+        toast('话题链接已复制到剪贴板');
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          btn.textContent = '🔗 复制链接';
+        }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done); });
+      } else {
+        fallbackCopy(link, done);
+      }
+    }
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(err){}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  /* 手风琴（解读 + FAQ） */
+  Array.prototype.forEach.call(document.querySelectorAll('.acc-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector('.acc-panel');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(panel) panel.style.display = open ? 'block' : 'none';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 模态框 */
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(el){ el.classList.remove('open'); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(btn){
+    btn.addEventListener('click', function(){
+      closeModal(document.getElementById(btn.getAttribute('data-close')));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.modal-mask'), function(mask){
+    mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(mask); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      Array.prototype.forEach.call(document.querySelectorAll('.modal-mask.open'), closeModal);
+    }
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', function(e){
+    e.preventDefault(); openModal('submitModal');
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(e){
+    e.preventDefault(); openModal('reportModal');
+  });
+  document.getElementById('submitSend').addEventListener('click', function(){
+    var v = document.getElementById('submitText').value.trim();
+    if(v.length < 6){ toast('请至少填写 6 个字的线索描述'); return; }
+    document.getElementById('submitText').value = '';
+    closeModal(document.getElementById('submitModal'));
+    toast('线索已提交，编辑将进行初步筛选');
+  });
+  document.getElementById('reportSend').addEventListener('click', function(){
+    var v = document.getElementById('reportText').value.trim();
+    if(v.length < 4){ toast('请简要说明需要核对的内容'); return; }
+    document.getElementById('reportText').value = '';
+    closeModal(document.getElementById('reportModal'));
+    toast('反馈已收到，感谢协助核对');
+  });
+
+  /* 订阅表单 */
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('emailInput').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ toast('请填写有效的邮箱地址'); return; }
+    document.getElementById('emailInput').value = '';
+    toast('订阅成功，明日 9:00 收到第一份榜单摘要');
+  });
+
+  /* 动态数字（节制动效） */
+  var statEl = document.getElementById('statTopics');
+  var target = 128, cur = 0;
+  var raf = null;
+  function step(){
+    cur += Math.max(1, Math.ceil((target - cur) / 12));
+    if(cur >= target){ statEl.textContent = target; return; }
+    statEl.textContent = cur;
+    raf = requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ step(); io.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    io.observe(statEl);
+  } else {
+    statEl.textContent = target;
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "name": "实时热点榜",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "实时热点榜聚合全网热点事件与热议排行，提供热度趋势解析、话题追踪与多维度筛选。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://example.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#org",
+      "name": "实时热点榜",
+      "url": "https://example.com/",
+      "logo": "https://example.com/logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "editorial",
+        "email": "hello@example.com",
+        "availableLanguage": ["zh-CN"]
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "实时热点榜 2026年12月3日榜单",
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"冬季用电高峰保障方案公布"},
+        {"@type":"ListItem","position":2,"name":"公共出行换乘优惠扩大"},
+        {"@type":"ListItem","position":3,"name":"青年夜校课程扩容开放报名"},
+        {"@type":"ListItem","position":4,"name":"智能终端隐私保护功能更新"},
+        {"@type":"ListItem","position":5,"name":"冬季保暖用品价格波动引关注"},
+        {"@type":"ListItem","position":6,"name":"季节性健康防护话题持续升温"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "实时热点榜多久更新一次，为什么位次会在半天内变化？",
+          "acceptedAnswer": {"@type":"Answer","text":"实时热点榜按 15 分钟一次的频率重算热度值，位次变化通常由新增讨论集中在某个时段造成。"}
+        },
+        {
+          "@type": "Question",
+          "name": "搜索和分类筛选会覆盖全部在榜话题吗？",
+          "acceptedAnswer": {"@type":"Answer","text":"页面展示当日精选的六条话题，搜索与标签筛选会在这部分内容内实时过滤，并给出结果提示。"}
+        },
+        {
+          "@type": "Question",
+          "name": "点赞和收藏的数据会保存多久？",
+          "acceptedAnswer": {"@type":"Answer","text":"点赞与收藏状态保存在当前浏览器中，刷新后仍会保留，不参与热度值计算。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
